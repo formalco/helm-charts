@@ -79,6 +79,20 @@ entries:
     version: 0.1.0
   connector:
   - apiVersion: v2
+    created: "2026-12-02T09:57:07.379097245Z"
+    dependencies:
+    - name: formal-common
+      repository: file://../formal-common
+      version: 0.1.0
+    description: The Formal Connector is a protocol-aware proxy that provides visibility
+      and control over the flow of data between your resources and users.
+    digest: ba8514f1cd1fadee8a8c3e269cf3840908afd31c6cacc25c1366a23cb03e3dc1
+    name: connector
+    type: application
+    urls:
+    - https://github.com/formalco/helm-charts/releases/download/connector-0.20.0/connector-0.20.0.tgz
+    version: 0.20.0
+  - apiVersion: v2
     created: "2026-11-24T20:14:45.883195137Z"
     dependencies:
     - name: formal-common
@@ -791,4 +805,4 @@ entries:
     urls:
     - https://github.com/formalco/helm-charts/releases/download/policy-data-loader-satellite-0.1.0/policy-data-loader-satellite-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-25T16:21:27.711012587Z"
+generated: "2026-12-02T09:57:07.379240501Z"
