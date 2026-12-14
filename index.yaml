@@ -500,6 +500,21 @@ entries:
     version: 0.1.0
   kubernetes-operator:
   - apiVersion: v2
+    appVersion: 0.13.0
+    created: "2026-12-14T21:31:14.280416529Z"
+    dependencies:
+    - name: formal-common
+      repository: file://../formal-common
+      version: 0.1.0
+    description: The Formal Kubernetes Operator automatically registers in-cluster
+      services as Formal resources with fully working connection paths.
+    digest: 1571de03e21574d113359baec07464b36e0631db8e1843ac458506b5cbddd9eb
+    name: kubernetes-operator
+    type: application
+    urls:
+    - https://github.com/formalco/helm-charts/releases/download/kubernetes-operator-0.14.0/kubernetes-operator-0.14.0.tgz
+    version: 0.14.0
+  - apiVersion: v2
     appVersion: 0.12.0
     created: "2026-11-20T14:54:27.201262085Z"
     dependencies:
@@ -805,4 +820,4 @@ entries:
     urls:
     - https://github.com/formalco/helm-charts/releases/download/policy-data-loader-satellite-0.1.0/policy-data-loader-satellite-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-02T09:57:07.379240501Z"
+generated: "2026-12-14T21:31:14.280592863Z"
