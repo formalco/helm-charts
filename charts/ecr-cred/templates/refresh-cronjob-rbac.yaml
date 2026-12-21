@@ -4,9 +4,6 @@ metadata:
   name: formal-ecr-secret-manager
   labels:
     {{- include "connector.labels" . | nindent 4 }}
-  annotations:
-    "helm.sh/hook": pre-install,pre-upgrade
-    "helm.sh/hook-weight": "-15"  # Run before the ECR job (-10)
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -14,9 +11,6 @@ metadata:
   name: formal-ecr-secret-manager
   labels:
     {{- include "connector.labels" . | nindent 4 }}
-  annotations:
-    "helm.sh/hook": pre-install,pre-upgrade
-    "helm.sh/hook-weight": "-15"  # Run before the ECR job (-10)
 rules:
   - apiGroups: [""]
     resources: ["secrets"]
@@ -32,9 +26,6 @@ metadata:
   name: formal-ecr-secret-manager
   labels:
     {{- include "connector.labels" . | nindent 4 }}
-  annotations:
-    "helm.sh/hook": pre-install,pre-upgrade
-    "helm.sh/hook-weight": "-15"  # Run before the ECR job (-10)
 subjects:
   - kind: ServiceAccount
     name: formal-ecr-secret-manager

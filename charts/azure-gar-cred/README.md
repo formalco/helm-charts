@@ -88,8 +88,8 @@ pullWithCredentials: true
 
 Use the corresponding GAR repository for each Satellite or Kubernetes Operator.
 
-Install this chart before the workload charts. Its pre-install hook creates
-`formal-ecr-secret` before those workloads start:
+Install this chart before the workload charts. Its init job creates
+`formal-ecr-secret` during install so it is ready before those workloads start:
 
 ```sh
 helm upgrade --install formal-azure-gar-cred formal/azure-gar-cred \
@@ -100,3 +100,30 @@ helm upgrade --install formal-azure-gar-cred formal/azure-gar-cred \
 The chart patches the Docker config secret in place with server-side apply,
 avoiding the delete-and-create window in which kubelet could observe a missing
 image pull secret.
+
+## Upgrading from 0.1.x
+
+Starting in `0.2.0`, the `ServiceAccount`, `Role`, and `RoleBinding` are managed
+as normal Helm release resources instead of `pre-install` hooks so `helm uninstall`
+removes them cleanly. Because `0.1.x` created those objects outside release
+tracking (and `helm uninstall` on `0.1.x` leaves them behind), upgrading requires
+one of the following:
+
+- **Helm 3.17+ (recommended):** pass `--take-ownership` to adopt the existing
+  objects in place:
+
+  ```sh
+  helm upgrade formal-azure-gar-cred formal/azure-gar-cred \
+    --namespace formal \
+    --values azure-gar-cred-values.yaml \
+    --take-ownership
+  ```
+
+- **Helm < 3.17:** delete the leftover hook resources before upgrading:
+
+  ```sh
+  kubectl delete serviceaccount,role,rolebinding formal-gar-secret-manager --namespace formal
+  helm upgrade formal-azure-gar-cred formal/azure-gar-cred \
+    --namespace formal \
+    --values azure-gar-cred-values.yaml
+  ```

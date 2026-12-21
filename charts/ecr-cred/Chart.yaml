@@ -2,4 +2,4 @@ apiVersion: v2
 name: ecr-cred
 description: ECR credentials job. Required when pulling Formal images from ECR outside AWS. Requires `pullWithCredentials=true` in Connector and Satellite Helm chart values.
 type: application
-version: 0.4.0
+version: 0.5.0

@@ -2,4 +2,4 @@ apiVersion: v2
 name: azure-gar-cred
 description: GAR credentials job for AKS. Required when pulling Formal images from GAR with `pullWithCredentials=true` in workload chart values.
 type: application
-version: 0.1.0
+version: 0.2.0
