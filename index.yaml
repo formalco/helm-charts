@@ -67,6 +67,16 @@ entries:
     version: 0.10.0
   azure-gar-cred:
   - apiVersion: v2
+    created: "2026-12-21T10:54:28.103415651Z"
+    description: GAR credentials job for AKS. Required when pulling Formal images
+      from GAR with `pullWithCredentials=true` in workload chart values.
+    digest: bea3f412140489b4b586f0b9eb22e48589afd761ae58054cbced630d2c5b67af
+    name: azure-gar-cred
+    type: application
+    urls:
+    - https://github.com/formalco/helm-charts/releases/download/azure-gar-cred-0.2.0/azure-gar-cred-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
     created: "2026-08-28T18:03:38.356746544Z"
     description: GAR credentials job for AKS. Required when pulling Formal images
       from GAR and requires `pullWithCredentials=true` in the Connector and Satellite
@@ -383,6 +393,17 @@ entries:
     - https://github.com/formalco/helm-charts/releases/download/data-discovery-satellite-0.1.0/data-discovery-satellite-0.1.0.tgz
     version: 0.1.0
   ecr-cred:
+  - apiVersion: v2
+    created: "2026-12-21T10:54:28.280339145Z"
+    description: ECR credentials job. Required when pulling Formal images from ECR
+      outside AWS. Requires `pullWithCredentials=true` in Connector and Satellite
+      Helm chart values.
+    digest: 9383c8943e818c93d50ce7fc967583ffeb465f745ca408a8331fd8663a3107e6
+    name: ecr-cred
+    type: application
+    urls:
+    - https://github.com/formalco/helm-charts/releases/download/ecr-cred-0.5.0/ecr-cred-0.5.0.tgz
+    version: 0.5.0
   - apiVersion: v2
     created: "2026-08-21T13:48:01.400278203Z"
     description: ECR credentials job. Required for non-AWS environments. Requires
@@ -820,4 +841,4 @@ entries:
     urls:
     - https://github.com/formalco/helm-charts/releases/download/policy-data-loader-satellite-0.1.0/policy-data-loader-satellite-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-14T21:31:14.280592863Z"
+generated: "2026-12-21T10:54:28.280474091Z"
